@@ -1,0 +1,13 @@
+:root {
+  --background-color: #fff;                 /* Main background */
+  --background-light: #fff;                /* Light background */
+  --shadow-color: rgba(0, 0, 0, 0.2);       /* Shadow effect */
+  --primary-color: rgb(255, 0, 86);        /* Primary theme color */
+  --text-color: #0A0A0A;                   /* Main text color */
+  --text-light: #575757;                   /* Light text */
+  --font-size: 16px;                      /* Base font size */
+  --animation-speed: 1s;                  /* Animation duration */
+}
+body{
+   font-family: "Roboto", sans-serif;
+}

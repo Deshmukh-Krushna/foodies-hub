@@ -1,0 +1,71 @@
+.culinary{
+    display: flex;
+    align-items: flex-start;
+    margin-top: 2em;
+}
+.element{
+    padding-left: 1em;
+}
+.culinary img{
+ width:500px;
+ margin: 0;
+ padding: 0;
+}
+.culinaryh1{
+    color: black;
+    font-weight: bold;
+    font-size: 2em;
+}
+.culinaryp{
+    color: black;
+    font-size: 1em;
+    margin: 0.5em 0.2em;
+    border-left: 5px solid rgb(255, 0, 85);
+    padding-left: 0.5em;
+}
+.btn{
+    text-decoration: none;
+    background-color: rgb(255, 0, 85);
+    color: white;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    font-weight: bold;
+    padding: .5em 1.5em;
+    margin-top: 1em;
+    text-transform: uppercase;
+    box-shadow: 0 2px 2px black;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 750px) {
+
+  .culinary {
+    flex-direction: column;   /* stack vertically */
+    align-items: center;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+  }
+
+  .culinary img {
+    width: 100%;
+    max-width: 350px;   /* better control */
+    padding: 1em 0;
+  }
+
+  .element {
+    padding-left: 0;
+  }
+
+  .culinaryh1 {
+    font-size: 1.5em;
+  }
+
+  .culinaryp {
+    font-size: 0.95em;
+    border-left: none;
+    border-top: 3px solid rgb(255, 0, 85); /* cleaner mobile style */
+    padding-top: 0.5em;
+  }
+}

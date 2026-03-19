@@ -1,0 +1,108 @@
+/* CONTAINER */
+.chiefs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5em;
+
+  max-width: 1100px;   /* ✅ control total width */
+  margin: 2em auto;    /* ✅ center container */
+
+  justify-items: center; /* ✅ center cards */
+}
+
+/* TITLE */
+.chief-title {
+  font-weight: bold;
+  font-size: 2.5em;
+  grid-column: 1 / -1;
+  text-align: center;
+  margin-bottom: 0.5em;
+}
+
+/* CARD STYLE */
+.chief-card {
+  width: 100%;
+  max-width: 400px;   /* ✅ prevents shrinking */
+
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  transition: 0.3s ease;
+
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.6s ease forwards;
+}
+
+/* IMAGE */
+.chief-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* CARD CONTENT */
+.chief-info {
+  padding: 1em;
+}
+
+.chief-info h3 {
+  margin: 0;
+  font-size: 1.2em;
+}
+
+.chief-info p {
+  margin: 0.3em 0;
+  color: #555;
+}
+
+/* HOVER EFFECT */
+.chief-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+/* TABLET */
+/* TABLET */
+@media screen and (max-width: 900px) {
+  .chief-title {
+    font-size: 2em;
+  }
+
+  .chiefs {
+    max-width: 700px;   /* tighter layout */
+  }
+}
+
+/* MOBILE */
+@media screen and (max-width: 600px) {
+  .chiefs {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    padding: 0 15px;   /* spacing from edges */
+  }
+
+  .chief-title {
+    font-size: 1.6em;
+  }
+
+  .chief-card {
+    max-width: 100%;   /* full width on mobile */
+  }
+
+  .chief-card img {
+    height: 180px;
+  }
+}

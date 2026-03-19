@@ -1,0 +1,7 @@
+.container{
+   padding: 0.5em 11em;
+}
+.app.green { background: #e8f5e9; min-height: 100vh; }
+.app.yellow { background: #fffde7; min-height: 100vh; }
+.app.pink { background: #fce4ec; min-height: 100vh; }
+.app.dark { background: #121212; color: white; min-height: 100vh; }

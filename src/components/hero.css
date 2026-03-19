@@ -1,0 +1,120 @@
+.HeroSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;   /* change from flex-start */
+  padding-top: 65px;
+}
+.left-section{
+    width: 50%;
+}
+.left-section h1{
+    text-transform: uppercase;
+    font-size: 2em;
+}
+.left-section p{
+    margin-bottom: 1.5em;
+    line-height: 1.5em;
+    font-size: 1em;
+}
+.explore{
+    text-decoration: none;
+    background-color: rgb(255, 0, 85);
+    color: white;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    font-weight: bold;
+    padding: .5em 1.5em;
+    text-transform: uppercase;
+    box-shadow: 0 2px 2px black;
+    cursor: pointer;
+}
+.explore:hover{
+  background-color: rgb(200, 0, 60);
+}
+
+.right-section {
+  width: 50%;
+  max-width: 420px;   /* control total size */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.right-section img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+
+  opacity: 0;
+  transform: scale(0.8);
+  animation: reveal 0.6s ease forwards;
+}
+
+/* Custom order (IMPORTANT PART) */
+.right-section img:nth-child(1) { animation-delay: 0s; }   /* 1 */
+.right-section img:nth-child(2) { animation-delay: 0.3s; } /* 2 */
+.right-section img:nth-child(3) { animation-delay: 0.6s; } /* 3 */
+.right-section img:nth-child(6) { animation-delay: 0.9s; } /* 6 */
+.right-section img:nth-child(9) { animation-delay: 1.2s; } /* 9 */
+.right-section img:nth-child(8) { animation-delay: 1.5s; } /* 8 */
+.right-section img:nth-child(7) { animation-delay: 1.8s; } /* 7 */
+.right-section img:nth-child(4) { animation-delay: 2.1s; } /* 4 */
+.right-section img:nth-child(5) { animation-delay: 2.4s; } /* 5 (center last) */
+
+
+@keyframes reveal {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes revealMobile {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media screen and (max-width: 750px) {
+
+  .HeroSection {
+    flex-direction: column;   /* VERY IMPORTANT */
+    align-items: center;
+    text-align: center;
+    padding: 1em;
+    padding-top: 80px;
+  }
+
+  .left-section {
+    width: 100%;
+  }
+
+  .left-section h1 {
+    font-size: 1.5em;   /* better readability */
+  }
+
+  .right-section {
+    width: 100%;
+    margin-top: 20px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  /* Faster animation for mobile */
+  .right-section img {
+    animation: revealMobile 0.4s ease forwards;
+  }
+
+  /* simple order for mobile (no complex pattern) */
+  .right-section img:nth-child(n) {
+    animation-delay: calc(0.1s * var(--i));
+  }
+}

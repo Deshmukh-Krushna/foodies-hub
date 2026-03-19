@@ -1,0 +1,143 @@
+.cards {
+  width: 100%;
+  max-width: 500px;   /* ✅ controls width */
+}
+
+/* MAIN CARD */
+.chief {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  padding: 12px;
+
+  background: #ffffff;
+  border-radius: 12px;
+
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.6s ease forwards;
+}
+.chiefs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5em;
+  margin: 2em 0;
+
+  justify-items: center;   /* ✅ centers cards */
+}
+/* IMAGE */
+.chief-img img {
+  height: 100px;
+  width: 100px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* DETAILS */
+.chief-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chief-details p {
+  margin: 0;
+  font-size: 0.9em;
+  color: #555;
+}
+
+/* NAME */
+.chief-card-name {
+  font-size: 1.2em;   /* FIXED */
+  font-weight: 700;
+  color: #0f0f0f;
+}
+
+.bold {
+  color: black;
+}
+
+/* ICONS */
+.chief-icons {
+  margin-top: 6px;
+  display: flex;
+  gap: 10px;
+}
+
+.chief-icons svg {
+  cursor: pointer;
+  font-size: 1.2em;
+  transition: transform 0.2s ease;
+}
+
+/* ICON COLORS */
+.chief-icons svg:nth-child(1) {
+  color: #1877F2;
+}
+.chief-icons svg:nth-child(2) {
+  color: #E1306C;
+}
+.chief-icons svg:nth-child(3) {
+  color: #1DA1F2;
+}
+
+/* HOVER EFFECT */
+.chief:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ICON HOVER */
+.chief-icons svg:hover {
+  transform: scale(1.2);
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+/* TABLET */
+@media screen and (max-width: 900px) {
+  .chief-img img {
+    height: 90px;
+    width: 90px;
+  }
+}
+
+/* MOBILE */
+@media screen and (max-width: 600px) {
+
+  .chief {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0;
+  }
+    .cards {
+    max-width: 90%;   /* slight margin from sides */
+  }
+
+  .chief-img img {
+    height: 80px;
+    width: 80px;
+  }
+
+  .chief-details {
+    align-items: center;
+  }
+
+  .chief-card-name {
+    font-size: 1.1em;
+  }
+}
